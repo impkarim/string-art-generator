@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" type="text/css" href="css/style.css">
+  <title>String Art Generator — IMP KARIM</title>
+</head>
+<body>
+
+  <div class="app-container">
+
+    <!-- Header -->
+    <header class="app-header">
+      <div class="brand">
+        <span class="brand-dot"></span>
+        IMP KARIM
+      </div>
+      <h1>String Art<br>Generator</h1>
+      <p class="subtitle">Turn your images into thread art</p>
+      <div id="status">
+        <span class="dot"></span>
+        Loading...
+      </div>
+    </header>
+
+    <!-- Controls Card -->
+    <div class="card glass">
+      <div class="card-header">
+        <div class="step-badge">01</div>
+        <h3>Settings</h3>
+      </div>
+
+      <div class="controls-grid">
+        <div class="form-group">
+          <label for="numberOfPins">Number of Pins</label>
+          <input type="text" class="form-control" id="numberOfPins">
+        </div>
+        <div class="form-group">
+          <label for="numberOfLines">Number of Lines</label>
+          <input type="text" class="form-control" id="numberOfLines">
+        </div>
+        <div class="form-group">
+          <label for="lineWeight">Line Weight</label>
+          <input type="text" class="form-control" id="lineWeight">
+        </div>
+      </div>
+
+      <div class="upload-area" id="uploadArea">
+        <div class="upload-icon">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/>
+            <polyline points="17 8 12 3 7 8"/>
+            <line x1="12" y1="3" x2="12" y2="15"/>
+          </svg>
+        </div>
+        <span>Choose an image</span>
+        <span class="hint">High contrast close-ups work best</span>
+        <input type="file" id="fileInput" style="display: none;">
+      </div>
+    </div>
+
+    <!-- Steps -->
+    <div class="steps-container">
+
+      <!-- Step 1: Original Image -->
+      <div id="step1" class="step-section hidden">
+        <div class="card glass">
+          <div class="card-header">
+            <div class="step-badge">02</div>
+            <h3>Original Image</h3>
+          </div>
+          <div class="image-wrapper">
+            <img class="centerImage" id="imageSrc" alt="" />
+          </div>
+        </div>
+      </div>
+
+      <!-- Step 2: Cropped & Grayscaled -->
+      <div id="step2" class="step-section hidden">
+        <div class="card glass">
+          <div class="card-header">
+            <div class="step-badge">03</div>
+            <h3>Processed</h3>
+          </div>
+          <span class="step-label">Cropped and grayscaled</span>
+          <div class="canvas-wrapper">
+            <canvas class="centerCanvasMedium" id="canvasOutput"></canvas>
+          </div>
+        </div>
+      </div>
+
+      <!-- Step 3: Result -->
+      <div id="step3" class="step-section hidden">
+        <div class="card glass">
+          <div class="card-header">
+            <div class="step-badge">04</div>
+            <h3>String Art Output</h3>
+          </div>
+
+          <div class="progress-section">
+            <div class="progress-bar-track">
+              <div class="progress-bar-fill" id="progressFill"></div>
+            </div>
+            <span id="drawStatus">Waiting...</span>
+          </div>
+
+          <div class="canvas-wrapper">
+            <canvas class="centerCanvasLarge" id="canvasOutput2"></canvas>
+          </div>
+        </div>
+      </div>
+
+      <!-- Incremental Drawing -->
+      <div id="incrementalDrawing" class="step-section hidden">
+        <div class="card glass">
+          <div class="card-header">
+            <div class="step-badge">05</div>
+            <h3>Step by Step</h3>
+          </div>
+
+          <div id="incrementalCurrentStep"></div>
+
+          <div class="canvas-wrapper" style="margin-top: 12px;">
+            <canvas class="centerCanvasLarge" id="canvasOutput3"></canvas>
+          </div>
+
+          <div class="actions-bar">
+            <button class="btn btn-secondary" onclick="StringArt.CreationAssistant.lastStep();">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="15 18 9 12 15 6"/>
+              </svg>
+              Last
+            </button>
+            <span class="keyboard-hint">
+              <kbd>&larr;</kbd> <kbd>&rarr;</kbd> or <kbd>Space</kbd>
+            </span>
+            <button class="btn btn-primary" onclick="StringArt.CreationAssistant.nextStep();">
+              Next
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="9 18 15 12 9 6"/>
+              </svg>
+            </button>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Footer -->
+    <footer class="app-footer">
+      <span class="footer-brand">IMP KARIM</span>
+      <span class="footer-sep"></span>
+      <a class="footer-instagram" href="https://www.instagram.com/imp.ka/" target="_blank" rel="noopener noreferrer">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1112.63 8 4 4 0 0116 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+        @imp.ka
+      </a>
+      <span class="footer-sep"></span>
+      <span class="footer-rights">All rights reserved</span>
+    </footer>
+
+    <!-- Toast -->
+    <div class="toast" id="toast"></div>
+  </div>
+
+  <!-- OpenCV -->
+  <script>
+    var Module = {
+      onRuntimeInitialized: function () {
+        window.openCvReady = true;
+      }
+    };
+  </script>
+  <script async src="https://docs.opencv.org/4.x/opencv.js"></script>
+
+  <!-- Libraries -->
+  <script src="https://cdn.jsdelivr.net/gh/nicolaspanel/numjs@0.15.1/dist/numjs.min.js"></script>
+
+  <!-- App modules -->
+  <script src="js/config.js"></script>
+  <script src="js/state.js"></script>
+  <script src="js/utils.js"></script>
+  <script src="js/renderer.js"></script>
+  <script src="js/pin-calculator.js"></script>
+  <script src="js/line-cache.js"></script>
+  <script src="js/image-processor.js"></script>
+  <script src="js/string-art-engine.js"></script>
+  <script src="js/creation-assistant.js"></script>
+  <script src="js/ui-controller.js"></script>
+</body>
+</html>
