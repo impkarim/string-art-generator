@@ -1,4 +1,3 @@
-<<<<<<< HEAD
 # String Art Generator
 
 Transform any image into a string art pattern. Upload a photo, and the algorithm generates the exact sequence of pins and lines needed to recreate it with thread on a nail board.
