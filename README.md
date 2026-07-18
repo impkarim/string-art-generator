@@ -1,35 +1,35 @@
 # String Art Generator
 
-حوّل أي صورة إلى نموذج فن خيطي. ارفع صورة والخوارزمية تولّد تسلسل المسامير والخطوط اللازمة لإعادة تشكيلها على لوحة خشبية بخيط حقيقي.
+Transform any image into a string art pattern. Upload a photo, and the algorithm generates the exact sequence of pins and lines needed to recreate it with thread on a nail board.
 
 ![preview](preview.png)
 
-## كيف يعمل
+## How It Works
 
-1. **ارفع صورة** — الصورة عالية التباين تعطي أفضل النتائج
-2. **معالجة** — يتم قص الصورة، تحويلها إلى تدرج رمادي، وقصها دائرياً
-3. **توليد** — الخوارزمية تحسب أفضل تسلسل خطوط مسمار بمسمار
-4. **خطوة بخطوة** — اتبع أرقام المسامير لإعادة تنفيذ العمل الفعلي
+1. **Upload** an image — high contrast close-ups work best
+2. **Processing** — the image is cropped, grayscaled, and circularly masked
+3. **Generation** — the algorithm calculates the optimal line sequence pin by pin
+4. **Step by Step** — follow the numbered pins to recreate the art physically
 
-كل مسمار مرقّم على الشاشة لتسهيل النقل إلى اللوحة الحقيقية.
+Each pin is labeled with its number on the canvas, making it easy to transfer to a real board.
 
-## الميزات
+## Features
 
-- معالجة كاملة في المتصفح — لا سيرفر، لا رفع بيانات، لا خلفية
-- تحكم بعدد المسامير، الخطوط، وسمك الخط
-- شريط تقدم مباشر
-- وضع خطوة بخطوة مع تحكم بلوحة المفاتيح
-- يعمل على الكمبيوتر والجوال
+- Pure client-side processing — no server, no uploads, no backend
+- Adjustable pins, lines, and line weight
+- Real-time progress bar
+- Step-by-step mode with keyboard navigation
+- Works on desktop and mobile
 
-## طريقة الاستخدام
+## Usage
 
-افتح `index.html` في أي متصفح حديث. اضغط على منطقة الرفع لاختيار صورة. عند اكتمال التوليد، استخدم أزرار الاتجاهات أو الأزرار على الشاشة للتنقل بين الخطوات.
+Open `index.html` in any modern browser. Click the upload area to select an image. Once the generation completes, use the arrow keys or on-screen buttons to step through the line sequence.
 
-## المتطلبات
+## Requirements
 
-- متصفح حديث مع تفعيل JavaScript
-- اتصال بالإنترنت عند التشغيل الأول (لتحميل OpenCV.js و Numjs من CDN)
+- A modern browser with JavaScript enabled
+- Internet connection on first load (for OpenCV.js and Numjs from CDN)
 
-## الحقوق
+## License
 
-جميع الحقوق محفوظة — IMP KARIM
+All rights reserved — IMP KARIM
