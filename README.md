@@ -2,7 +2,7 @@
 
 Transform any image into a string art pattern. Upload a photo, and the algorithm generates the exact sequence of pins and lines needed to recreate it with thread on a nail board.
 
-![Step 1](1.png)  ![Step 2](2.png)  ![Step 3](3.png)
+![preview](preview.png)
 
 ## How It Works
 
@@ -36,4 +36,4 @@ All rights reserved — IMP KARIM
 =======
 # string-art-generator
 Image to string art generator with step-by-step pin instructions.
->>>>>>> 4bad77b5429c9cfd21ce69bb9a5514b245bf09e3
+
